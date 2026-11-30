@@ -1,0 +1,504 @@
+{
+  "phase": "1GY",
+  "priorVerifiedRun": 45579566673,
+  "functionalWorkstreams": [
+    {
+      "module": "M05",
+      "source": "server/internalPlanning/records.ts",
+      "reviewModel": "server/internalPlanning/reviewState.ts",
+      "status": "IMPLEMENTED_SOURCE_PENDING_CI"
+    },
+    {
+      "module": "M13",
+      "source": "server/internalPlanning/records.ts",
+      "reviewModel": "server/internalPlanning/reviewState.ts",
+      "status": "IMPLEMENTED_SOURCE_PENDING_CI"
+    },
+    {
+      "module": "M14",
+      "source": "server/internalPlanning/records.ts",
+      "reviewModel": "server/internalPlanning/reviewState.ts",
+      "status": "IMPLEMENTED_SOURCE_PENDING_CI"
+    },
+    {
+      "module": "M15",
+      "source": "server/internalPlanning/records.ts",
+      "reviewModel": "server/internalPlanning/reviewState.ts",
+      "status": "IMPLEMENTED_SOURCE_PENDING_CI"
+    },
+    {
+      "module": "M18",
+      "source": "server/internalPlanning/records.ts",
+      "reviewModel": "server/internalPlanning/reviewState.ts",
+      "status": "IMPLEMENTED_SOURCE_PENDING_CI"
+    },
+    {
+      "module": "M19",
+      "source": "server/internalPlanning/records.ts",
+      "reviewModel": "server/internalPlanning/reviewState.ts",
+      "status": "IMPLEMENTED_SOURCE_PENDING_CI"
+    },
+    {
+      "module": "M20",
+      "source": "server/internalPlanning/records.ts",
+      "reviewModel": "server/internalPlanning/reviewState.ts",
+      "status": "IMPLEMENTED_SOURCE_PENDING_CI"
+    },
+    {
+      "module": "M21",
+      "source": "server/internalPlanning/records.ts",
+      "reviewModel": "server/internalPlanning/reviewState.ts",
+      "status": "IMPLEMENTED_SOURCE_PENDING_CI"
+    },
+    {
+      "module": "M22",
+      "source": "server/internalPlanning/records.ts",
+      "reviewModel": "server/internalPlanning/reviewState.ts",
+      "status": "IMPLEMENTED_SOURCE_PENDING_CI"
+    },
+    {
+      "module": "M23",
+      "source": "server/internalPlanning/records.ts",
+      "reviewModel": "server/internalPlanning/reviewState.ts",
+      "status": "IMPLEMENTED_SOURCE_PENDING_CI"
+    },
+    {
+      "module": "M24",
+      "source": "server/internalPlanning/records.ts",
+      "reviewModel": "server/internalPlanning/reviewState.ts",
+      "status": "IMPLEMENTED_SOURCE_PENDING_CI"
+    },
+    {
+      "module": "M25",
+      "source": "server/internalPlanning/records.ts",
+      "reviewModel": "server/internalPlanning/reviewState.ts",
+      "status": "IMPLEMENTED_SOURCE_PENDING_CI"
+    }
+  ],
+  "regressionCases": [
+    {
+      "id": "GY-M05-01",
+      "module": "M05",
+      "description": "canonical input recomputes saved result",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M05-02",
+      "module": "M05",
+      "description": "initial history and cross-owner denial",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M05-03",
+      "module": "M05",
+      "description": "request internal review and exact replay",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M05-04",
+      "module": "M05",
+      "description": "stale version and changed idempotency denied",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M05-05",
+      "module": "M05",
+      "description": "request changes then withdraw",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M13-01",
+      "module": "M13",
+      "description": "canonical input recomputes saved result",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M13-02",
+      "module": "M13",
+      "description": "initial history and cross-owner denial",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M13-03",
+      "module": "M13",
+      "description": "request internal review and exact replay",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M13-04",
+      "module": "M13",
+      "description": "stale version and changed idempotency denied",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M13-05",
+      "module": "M13",
+      "description": "request changes then withdraw",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M14-01",
+      "module": "M14",
+      "description": "canonical input recomputes saved result",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M14-02",
+      "module": "M14",
+      "description": "initial history and cross-owner denial",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M14-03",
+      "module": "M14",
+      "description": "request internal review and exact replay",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M14-04",
+      "module": "M14",
+      "description": "stale version and changed idempotency denied",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M14-05",
+      "module": "M14",
+      "description": "request changes then withdraw",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M15-01",
+      "module": "M15",
+      "description": "canonical input recomputes saved result",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M15-02",
+      "module": "M15",
+      "description": "initial history and cross-owner denial",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M15-03",
+      "module": "M15",
+      "description": "request internal review and exact replay",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M15-04",
+      "module": "M15",
+      "description": "stale version and changed idempotency denied",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M15-05",
+      "module": "M15",
+      "description": "request changes then withdraw",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M18-01",
+      "module": "M18",
+      "description": "canonical input recomputes saved result",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M18-02",
+      "module": "M18",
+      "description": "initial history and cross-owner denial",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M18-03",
+      "module": "M18",
+      "description": "request internal review and exact replay",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M18-04",
+      "module": "M18",
+      "description": "stale version and changed idempotency denied",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M18-05",
+      "module": "M18",
+      "description": "request changes then withdraw",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M19-01",
+      "module": "M19",
+      "description": "canonical input recomputes saved result",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M19-02",
+      "module": "M19",
+      "description": "initial history and cross-owner denial",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M19-03",
+      "module": "M19",
+      "description": "request internal review and exact replay",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M19-04",
+      "module": "M19",
+      "description": "stale version and changed idempotency denied",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M19-05",
+      "module": "M19",
+      "description": "request changes then withdraw",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M20-01",
+      "module": "M20",
+      "description": "canonical input recomputes saved result",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M20-02",
+      "module": "M20",
+      "description": "initial history and cross-owner denial",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M20-03",
+      "module": "M20",
+      "description": "request internal review and exact replay",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M20-04",
+      "module": "M20",
+      "description": "stale version and changed idempotency denied",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M20-05",
+      "module": "M20",
+      "description": "request changes then withdraw",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M21-01",
+      "module": "M21",
+      "description": "canonical input recomputes saved result",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M21-02",
+      "module": "M21",
+      "description": "initial history and cross-owner denial",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M21-03",
+      "module": "M21",
+      "description": "request internal review and exact replay",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M21-04",
+      "module": "M21",
+      "description": "stale version and changed idempotency denied",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M21-05",
+      "module": "M21",
+      "description": "request changes then withdraw",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M22-01",
+      "module": "M22",
+      "description": "canonical input recomputes saved result",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M22-02",
+      "module": "M22",
+      "description": "initial history and cross-owner denial",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M22-03",
+      "module": "M22",
+      "description": "request internal review and exact replay",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M22-04",
+      "module": "M22",
+      "description": "stale version and changed idempotency denied",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M22-05",
+      "module": "M22",
+      "description": "request changes then withdraw",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M23-01",
+      "module": "M23",
+      "description": "canonical input recomputes saved result",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M23-02",
+      "module": "M23",
+      "description": "initial history and cross-owner denial",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M23-03",
+      "module": "M23",
+      "description": "request internal review and exact replay",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M23-04",
+      "module": "M23",
+      "description": "stale version and changed idempotency denied",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M23-05",
+      "module": "M23",
+      "description": "request changes then withdraw",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M24-01",
+      "module": "M24",
+      "description": "canonical input recomputes saved result",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M24-02",
+      "module": "M24",
+      "description": "initial history and cross-owner denial",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M24-03",
+      "module": "M24",
+      "description": "request internal review and exact replay",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M24-04",
+      "module": "M24",
+      "description": "stale version and changed idempotency denied",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M24-05",
+      "module": "M24",
+      "description": "request changes then withdraw",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M25-01",
+      "module": "M25",
+      "description": "canonical input recomputes saved result",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M25-02",
+      "module": "M25",
+      "description": "initial history and cross-owner denial",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M25-03",
+      "module": "M25",
+      "description": "request internal review and exact replay",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M25-04",
+      "module": "M25",
+      "description": "stale version and changed idempotency denied",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    },
+    {
+      "id": "GY-M25-05",
+      "module": "M25",
+      "description": "request changes then withdraw",
+      "testReference": "tests/gv-planning-http-fixture.ts",
+      "status": "SOURCE_COMMITTED_PENDING_CI"
+    }
+  ],
+  "additionalHttpTests": 2,
+  "additionalUnitTests": 3,
+  "releaseDecision": "HOLD",
+  "productionReleaseAuthorized": false
+}
