@@ -1294,3 +1294,10 @@ M16 SERVER_INTERNAL_HELD. `productionReleaseAuthorized=false`, `productionReleas
 - [x] 1GW exact PR 45500310899 SUCCESS 8/8; 63 GW and three GV corrective units passed, recent GU/GV/GW total 316 verified; MySQL auth/restore/provenance PASS. No separate push receipt.
 - [x] [GX runbook](../phase-1/PHASE_1GX_STRUCTURED_RESULT_REVIEW_AND_SCENARIO_COMPARISON_HARD_HOLD.md): 12 result contracts, labeled metrics/tables/evidence requirements, in-memory comparison, strict response validation and 60 named + four shared tests. [Task matrix](PHASE_1GX_BATCH_TASK_MATRIX.json). Exact-head CI pending.
 - [ ] Browser E2E, complete draft integrity, durable review workflow, approved migration and external acceptance remain OPEN.
+
+
+## Phase 1GY — Draft integrity and internal review intent (HARD HOLD)
+
+- [x] 1GX exact PR 45579566673 SUCCESS 8/8; 64 GX tests and MySQL auth/restore/provenance passed. Recent GU–GX 380 regression cases verified. No separate push receipt.
+- [x] [GY runbook](../phase-1/PHASE_1GY_DRAFT_INTEGRITY_AND_INTERNAL_REVIEW_HARD_HOLD.md): canonical input and result recomputation, append-only owner review intent history, version/replay/withdrawal controls, held UI, 60 named HTTP + two shared HTTP and three unit cases. [Task matrix](PHASE_1GY_BATCH_TASK_MATRIX.json). Exact-head CI pending.
+- [ ] Browser E2E, independent reviewer authorization, versioned draft revision history, approved migration and retention, full recovery and external acceptance remain OPEN.

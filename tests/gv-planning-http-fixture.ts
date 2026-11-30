@@ -4,7 +4,7 @@ import {randomUUID,randomBytes} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import type {Pool,RowDataPacket} from 'mysql2/promise';
 import {hashToken} from '../server/auth/crypto';
-import {GV_TABLE} from '../server/internalPlanning/records';
+import {GV_TABLE,GY_REVIEW_TABLE,gyVerifyCompleteRecord} from '../server/internalPlanning/records';
 const fixtures=[
   {
     "module": "M05",
@@ -269,7 +269,7 @@ const fixtures=[
 type Requester=(path:string,options?:RequestInit)=>Promise<{response:Response;data:any}>;
 export async function gvExercisePlanningHttp(t:TestContext,db:Pool,request:Requester,ownerCookie:string,ownerCsrf:string,ownerId:string){
  const root='/api/internal-planning',prior=process.env.GV_PLANNING_FIXTURE,priorSsl=process.env.DB_SSL;
- const ids:string[]=[];let created=false;
+ const ids:string[]=[];let created=false,reviewCreated=false;
  const seed=async(role:'OWNER'|'REVIEWER',mfa=true)=>{
   const id=randomUUID(),token=randomBytes(32).toString('base64url'),csrf=randomBytes(32).toString('base64url');
   await db.execute("INSERT INTO auth_users(id,email,full_name,password_hash,role,status) VALUES (?,?,?,'CI-INVALID-HASH',?,'ACTIVE')",[id,'gv-'+id+'@example.invalid','GV synthetic '+role,role]);ids.push(id);
@@ -285,6 +285,8 @@ export async function gvExercisePlanningHttp(t:TestContext,db:Pool,request:Reque
   process.env.GV_PLANNING_FIXTURE='YES';
   const [existing]=await db.query<RowDataPacket[]>('SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME=?',[GV_TABLE]);assert.equal(existing.length,0);
   const ddl=readFileSync('database/authority/phase1gv_internal_planning_records_candidate.sql','utf8').split(/^-- statement-break$/m);assert.equal(ddl.length,3);await db.query(ddl[0]);created=true;for(const statement of ddl.slice(1))await db.query(statement);
+  const [reviewExisting]=await db.query<RowDataPacket[]>('SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME=?',[GY_REVIEW_TABLE]);assert.equal(reviewExisting.length,0);
+  const reviewDDL=readFileSync('database/authority/phase1gy_planning_review_events_candidate.sql','utf8').split(/^-- statement-break$/m);assert.equal(reviewDDL.length,3);await db.query(reviewDDL[0]);reviewCreated=true;for(const statement of reviewDDL.slice(1))await db.query(statement);
   const other=await seed('OWNER'),reviewer=await seed('REVIEWER'),nonMfa=await seed('OWNER',false),ownIds:string[]=[];
   for(const f of fixtures){
    const prefix='1GV '+f.module+'-',key=randomUUID();let id='';
@@ -300,6 +302,16 @@ export async function gvExercisePlanningHttp(t:TestContext,db:Pool,request:Reque
    await t.test(prefix+'10 owner read',async()=>{const x=await get('/records/'+id,owner);assert.equal(x.response.status,200);assert.equal(x.data.id,id);assert.equal(x.data.result.module,f.module);assert.equal(x.data.result.evidenceStatus,'OPERATOR_SUPPLIED_UNVERIFIED');});
   }
   await t.test('1GV actor-scoped list and exact twelve stored rows',async()=>{const x=await get('/records',owner),foreign=await get('/records',other);assert.equal(x.response.status,200);assert.deepEqual(new Set(x.data.items.map((v:any)=>v.id)),new Set(ownIds));assert.deepEqual(foreign.data.items,[]);});
+  for(const [i,f] of fixtures.entries()){
+   const id=ownIds[i],path='/records/'+id+'/review',prefix='1GY '+f.module+'-',key=randomUUID();
+   await t.test(prefix+'01 canonical input recomputes saved result',async()=>{const [rows]=await db.execute<RowDataPacket[]>('SELECT module,request_json,request_sha256,planner_version,result_json,result_sha256 FROM '+GV_TABLE+' WHERE id=?',[id]);assert.equal(rows.length,1);const row=rows[0];assert.equal(gyVerifyCompleteRecord({module:row.module,request_json:row.request_json,request_sha256:row.request_sha256,planner_version:row.planner_version,result_json:row.result_json,result_sha256:row.result_sha256}).releaseDecision,'HOLD');});
+   await t.test(prefix+'02 initial history and cross-owner denial',async()=>{const x=await get(path,owner);assert.equal(x.response.status,200);assert.equal(x.data.state,'DRAFT');assert.equal(x.data.version,0);assert.deepEqual(x.data.events,[]);assert.equal((await get(path,other)).response.status,404);});
+   await t.test(prefix+'03 request internal review and exact replay',async()=>{const payload={action:'REQUEST_REVIEW',expectedVersion:0};const x=await post(path,payload,owner,key);assert.equal(x.response.status,201);assert.equal(x.data.state,'REVIEW_REQUESTED');assert.equal(x.data.independentReviewVerified,false);assert.equal(x.data.productionReleaseAuthorized,false);const replay=await post(path,payload,owner,key);assert.equal(replay.response.status,200);assert.equal(replay.data.replayed,true);assert.equal(replay.data.version,1);});
+   await t.test(prefix+'04 stale version and changed idempotency denied',async()=>{assert.equal((await post(path,{action:'REQUEST_CHANGES',expectedVersion:0},owner,randomUUID())).response.status,409);assert.equal((await post(path,{action:'WITHDRAW',expectedVersion:0},owner,key)).response.status,409);});
+   await t.test(prefix+'05 request changes then withdraw',async()=>{const x=await post(path,{action:'REQUEST_CHANGES',expectedVersion:1},owner,randomUUID());assert.equal(x.response.status,201);assert.equal(x.data.state,'CHANGES_REQUESTED');const y=await post(path,{action:'WITHDRAW',expectedVersion:2},owner,randomUUID());assert.equal(y.response.status,201);assert.equal(y.data.state,'WITHDRAWN');assert.equal(y.data.version,3);assert.equal(y.data.releaseDecision,'HOLD');assert.equal((await post(path,{action:'REQUEST_REVIEW',expectedVersion:3},owner,randomUUID())).response.status,409);});
+  }
+  await t.test('1GY append-only history denies raw modification',async()=>{for(const sql of ['UPDATE '+GY_REVIEW_TABLE+' SET event_version=event_version WHERE record_id=?','DELETE FROM '+GY_REVIEW_TABLE+' WHERE record_id=?'])await assert.rejects(db.execute(sql,[ownIds[0]]),(e:any)=>e?.code==='ER_SIGNAL_EXCEPTION'&&e?.sqlMessage==='GY_REVIEW_IMMUTABLE');});
+  await t.test('1GY reviewer and non-MFA owner cannot access history',async()=>{const path='/records/'+ownIds[0]+'/review';assert.equal((await get(path,reviewer)).response.status,403);assert.equal((await get(path,nonMfa)).response.status,403);});
   await t.test('1GV non-MFA owner cannot persist',async()=>{assert.equal((await post('/records/M05',fixtures[0].input,nonMfa,randomUUID())).response.status,403);});
   await t.test('1GV concurrent same-key creation yields one row',async()=>{const key=randomUUID(),a=await Promise.all([post('/records/M05',fixtures[0].input,owner,key),post('/records/M05',fixtures[0].input,owner,key)]);assert.deepEqual(a.map(x=>x.response.status).sort(),[200,201]);assert.equal(a[0].data.id,a[1].data.id);const [rows]=await db.execute<RowDataPacket[]>('SELECT COUNT(*) AS n FROM '+GV_TABLE+' WHERE actor_id=? AND request_key=?',[ownerId,key]);assert.equal(Number(rows[0].n),1);});
   await t.test('1GV immutable stored records reject raw mutation and deletion',async()=>{for(const sql of ['UPDATE '+GV_TABLE+' SET result_sha256=result_sha256 WHERE id=?','DELETE FROM '+GV_TABLE+' WHERE id=?'])await assert.rejects(db.execute(sql,[ownIds[0]]),(e:any)=>e?.code==='ER_SIGNAL_EXCEPTION'&&e?.sqlMessage==='GV_RECORD_IMMUTABLE');});
@@ -308,6 +320,7 @@ export async function gvExercisePlanningHttp(t:TestContext,db:Pool,request:Reque
  }finally{
   if(prior===undefined)delete process.env.GV_PLANNING_FIXTURE;else process.env.GV_PLANNING_FIXTURE=prior;
   if(priorSsl===undefined)delete process.env.DB_SSL;else process.env.DB_SSL=priorSsl;
+  if(reviewCreated)await db.query('DROP TABLE '+GY_REVIEW_TABLE);
   if(created)await db.query('DROP TABLE '+GV_TABLE);
   for(const id of ids){await db.execute('DELETE FROM auth_sessions WHERE user_id=?',[id]);await db.execute('DELETE FROM auth_users WHERE id=?',[id]);}
  }
